@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title data-i18n="industryTitle">Industry Dashboard — Paddy Straw Market</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="page-dashboard">
+  <div class="nav">
+    <div class="wrap">
+      <div class="nav-left">
+        <a class="logo small" href="/" data-i18n="brand">Paddy Straw</a>
+      </div>
+      <div class="nav-right">
+        <div id="userInfo" class="user-info">Loading...</div>
+        <label class="lang-select nav-lang">
+          <select id="languageSelect" aria-label="Language selector">
+            <option value="en">EN</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </label>
+        <button id="logoutBtn" class="btn btn-ghost" data-i18n="logout">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap dashboard-grid">
+    <section class="panel card">
+      <h3 data-i18n="createDemand">Create Demand</h3>
+      <form id="demandForm" class="form">
+        <label data-i18n="labelTitle">Title
+          <input name="title" required data-i18n-placeholder="plTitle" />
+        </label>
+        <label data-i18n="labelDescription">Description
+          <textarea name="description" rows="3" data-i18n-placeholder="plDescription"></textarea>
+        </label>
+        <label data-i18n="labelQuantity">Quantity
+          <input name="quantity" type="number" required step="any" data-i18n-placeholder="plQuantity" />
+        </label>
+        <label data-i18n="labelUnit">Unit
+          <input name="unit" value="kg" data-i18n-placeholder="plUnit" />
+        </label>
+        <label data-i18n="labelPrice">Price per unit
+          <input name="price_per_unit" type="number" step="any" data-i18n-placeholder="plPrice" />
+        </label>
+        <label data-i18n="labelLocation">Location
+          <input name="location" data-i18n-placeholder="plLocation" />
+        </label>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" data-i18n="postDemand">Post Demand</button>
+        </div>
+      </form>
+      <div id="demandMsg" class="message-area" aria-live="polite"></div>
+    </section>
+
+    <section class="panel card">
+      <h3 data-i18n="yourDemands">Your Demands</h3>
+      <div id="myDemands" class="list loading">Loading your demands…</div>
+      <hr />
+      <h3 data-i18n="offersFromFarmers">Offers from Farmers</h3>
+      <div id="offersList" class="list loading">Loading offers…</div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script src="/industry.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paddy Straw Marketplace — Login & Register</title>
+  <link href="styles.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 🌈 Pastel Background + Blobs -->
+  <div class="bg-gradient"></div>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand">Paddy Straw Market</a>
+      <div class="controls">
+        <select id="languageSelect">
+          <option value="en">EN</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button id="btnLogin" class="btn btn-ghost">Login</button>
+        <button id="btnRegister" class="btn btn-primary">Register</button>
+      </div>
+    </div>
+    <label class="switch">
+  <input type="checkbox" id="darkModeToggle">
+  <span class="slider"></span>
+</label>
+
+  </header>
+
+  <!-- HERO -->
+  <main class="container hero">
+    <div class="hero-left">
+      <h1>Connect Farmers & Industries — Paddy Straw Marketplace</h1>
+      <p class="muted">Industries post demand. Farmers respond with offers. Fast, local and simple.</p>
+
+      <div class="hero-actions">
+        <button id="heroRegister" class="btn btn-accent">Get Started</button>
+        <a href="#how" class="btn btn-ghost">Learn More</a>
+      </div>
+
+      <ul class="features">
+        <li>Secure login</li>
+        <li>Post & browse demands</li>
+        <li>Accept or make offers</li>
+      </ul>
+    </div>
+
+    <!-- Glass Card -->
+    <div class="hero-card glass-card">
+      <h3>Local trades, better prices</h3>
+      <p class="muted">Sign up to start posting or responding to demands.</p>
+      <div class="panel-actions">
+        <button id="panelRegister" class="btn btn-accent">Register</button>
+        <button id="panelLogin" class="btn btn-ghost">Login</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="container how">
+    <h2>How it works</h2>
+    <div class="grid-3">
+      <div class="how-card glass-card">
+        <h4>Farmers</h4>
+        <p class="muted">View demands and make offers with quantity & message.</p>
+      </div>
+      <div class="how-card glass-card">
+        <h4>Industries</h4>
+        <p class="muted">Post demand with price, unit & location.</p>
+      </div>
+      <div class="how-card glass-card">
+        <h4>Secure & Local</h4>
+        <p class="muted">Transparent offers and simple workflow.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGIN MODAL -->
+  <div id="modalLogin" class="modal" aria-hidden="true">
+    <div class="modal-panel glass-card">
+      <button class="modal-close" id="closeLogin">&times;</button>
+
+      <div class="role-toggle">
+        <button class="role-tab active" data-role="farmer" id="loginRoleFarmer">Farmer</button>
+        <button class="role-tab" data-role="industry" id="loginRoleIndustry">Industry</button>
+      </div>
+
+      <h3>Login</h3>
+
+      <form id="loginForm" class="form" autocomplete="on">
+        <input type="hidden" id="loginRoleInput" name="role" value="farmer" />
+
+        <label class="form-row">Username
+          <input type="text" name="username" placeholder="Enter username" autocomplete="username">
+        </label>
+
+        <label class="form-row">Password
+          <input type="password" name="password" placeholder="Enter password" autocomplete="current-password">
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Sign in</button>
+        </div>
+      </form>
+
+      <div id="loginMsg" class="message-area"></div>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div id="modalRegister" class="modal" aria-hidden="true">
+    <div class="modal-panel glass-card">
+      <button class="modal-close" id="closeRegister">&times;</button>
+
+      <div class="role-toggle">
+        <button class="role-tab active" data-role="farmer" id="regRoleFarmer">Farmer</button>
+        <button class="role-tab" data-role="industry" id="regRoleIndustry">Industry</button>
+      </div>
+
+      <h3>Register</h3>
+
+      <form id="registerForm" class="form" autocomplete="on">
+        <input type="hidden" id="registerRoleInput" name="role" value="farmer">
+
+        <label class="form-row">Full Name
+          <input name="name" type="text" placeholder="e.g. Ram Kumar" autocomplete="name">
+        </label>
+
+        <label class="form-row">Username
+          <input name="username" type="text" placeholder="Choose a username" autocomplete="username">
+        </label>
+
+        <label class="form-row">Password
+          <input name="password" type="password" placeholder="Choose a password" autocomplete="new-password">
+        </label>
+
+        <label class="form-row">Location
+          <input name="location" type="text" placeholder="Village / Town">
+        </label>
+
+        <div class="actions">
+          <button class="btn btn-accent">Create account</button>
+        </div>
+      </form>
+
+      <div id="registerMsg" class="message-area"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>

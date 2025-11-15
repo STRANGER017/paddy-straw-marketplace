@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title data-i18n="farmerTitle">Farmer Dashboard — Paddy Straw Market</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="page-dashboard">
+  <div class="nav">
+    <div class="wrap">
+      <div class="nav-left">
+        <a class="logo small" href="/" data-i18n="brand">Paddy Straw</a>
+      </div>
+      <div class="nav-right">
+        <div id="userInfo" class="user-info">Loading...</div>
+        <label class="lang-select nav-lang">
+          <select id="languageSelect" aria-label="Language selector">
+            <option value="en">EN</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </label>
+        <button id="logoutBtn" class="btn btn-ghost" data-i18n="logout">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap dashboard-grid">
+    <section class="panel card">
+      <h3 data-i18n="industryDemands">Industry Demands</h3>
+      <div id="demandsList" class="list loading">Loading demands…</div>
+    </section>
+
+    <section class="panel card">
+      <h3 data-i18n="yourOffers">Your Offers</h3>
+      <div id="myOffers" class="list loading">Loading your offers…</div>
+    </section>
+  </main>
+
+  <div id="offerModal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="offerModalClose" title="Close">&times;</button>
+      <h3 data-i18n="makeOffer">Make an Offer</h3>
+      <form id="offerForm" class="form">
+        <input type="hidden" name="demand_id" />
+        <label data-i18n="labelQuantity">Quantity you can supply
+          <input name="quantity" type="number" required step="any" data-i18n-placeholder="plQuantity" />
+        </label>
+        <label data-i18n="labelMessage">Message (optional)
+          <textarea name="message" rows="3" data-i18n-placeholder="plMessage"></textarea>
+        </label>
+        <div class="actions">
+          <button class="btn btn-accent" type="submit" data-i18n="sendOffer">Send Offer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script src="/farmer.js"></script>
+</body>
+</html>
